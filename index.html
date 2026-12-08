@@ -200,14 +200,14 @@ footer a:hover { color: var(--amber); }
     <div>
       <p class="eyebrow">Taxi service in Lucknow</p>
       <h1>Book a reliable cab in Lucknow, <span>fixed rates</span> and no surprises.</h1>
-      <p class="lead">Airport transfers, local rentals, outstation trips and wedding cars with trained drivers and clean, well-kept vehicles. Send your trip on WhatsApp and get a confirmation.</p>
+      <p class="lead">Airport and railway station pick and drop, local rentals, outstation and one-way trips, buses and wedding cars with trained drivers and clean, well-kept vehicles. Send your trip on WhatsApp and get a confirmation.</p>
       <div class="hero-cta">
         <a class="btn btn-wa wa-link" data-msg="Hello Tripathi Taxi Services, I would like to book a cab." href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l4.9-1.3A10 10 0 1 0 12 2zm0 2a8 8 0 1 1-4.1 14.900l-.3-.2-2.900.8.8-2.800-.2-.3A8 8 0 0 1 12 4zm-3 4c-.3 0-.8.1-1.100.7-.4.700-.4 1.600.2 2.700.9 1.700 2.300 3.100 4.100 3.900 1.200.5 2 .5 2.700.1.600-.3.900-.9.900-1.200 0-.2-.1-.3-.3-.4l-1.600-.8c-.2-.1-.4 0-.5.100l-.7.900c-.1.100-.3.200-.5.100-.9-.4-1.700-1-2.300-2-.1-.2-.1-.4 0-.5l.5-.6c.1-.2.100-.3 0-.5L9.600 8.300c-.1-.2-.3-.3-.6-.3z"/></svg> Book on WhatsApp</a>
         <a class="btn btn-ghost" href="#price-list">See price list</a>
       </div>
       <ul class="hero-facts">
-        <li>Round trips and rentals</li>
-        <li>Sedans, SUVs and Travellers</li>
+        <li>Round trips, rentals and one-way trips</li>
+        <li>Sedans, SUVs, Travellers and buses</li>
         <li>Driver available day and night</li>
       </ul>
     </div>
@@ -276,7 +276,7 @@ footer a:hover { color: var(--amber); }
     <ul class="terms" style="color:#e6ebf2">
       <li>Outstation: 12 hours / 300 km per day.</li>
       <li>Local: 12 hours / 120 km, minimum charge of 300 km per day.</li>
-      <li>Round trips only.</li>
+      <li>One-way vehicles are available. Ask for a fare.</li>
       <li>A second journey starts after 12:00 midnight.</li>
       <li>Extra hours are billed for up to 2 hours; beyond that the trip counts as a second journey.</li>
       <li>Kilometres and hours are counted garage to garage.</li>
@@ -313,7 +313,7 @@ footer a:hover { color: var(--amber); }
     </div>
     <div class="about-points">
       <div class="pt" style="color:var(--ink)"><b>Clear pricing</b><span>Per-km and per-day rates are listed on this page.</span></div>
-      <div class="pt" style="color:var(--ink)"><b>Cars for every group</b><span>5-seater sedans, 7-seater SUVs and Tempo Travellers from 13 to 26 seats.</span></div>
+      <div class="pt" style="color:var(--ink)"><b>Cars for every group</b><span>Sedans, SUVs, Tempo Travellers, 35, 42 and 55 seater buses (AC or non-AC) and luxury cars.</span></div>
       <div class="pt" style="color:var(--ink)"><b>Book in one message</b><span>Send your trip on WhatsApp and we reply with a confirmation.</span></div>
     </div>
   </div>
@@ -398,16 +398,25 @@ var VEHICLES = [
   { n: "Tempo Traveller", s: 21, cat: "Traveller", out: 30, loc: 7250, ex: 500 },
   { n: "Tempo Traveller", s: 26, cat: "Traveller", out: 35, loc: 8750, ex: 500 },
   { n: "Force Urbania", s: "13 to 17", cat: "Traveller", out: 42, loc: 10500, ex: 1000 },
-  { n: "Audi, Mercedes or BMW", s: 5, cat: "Luxury", out: 70, loc: 17500, ex: 1000 }
+  { n: "Audi, Mercedes or BMW", s: 5, cat: "Luxury", out: 70, loc: 17500, ex: 1000 },
+  { n: "AC Bus", s: 35, cat: "Bus", quote: true },
+  { n: "Non-AC Bus", s: 35, cat: "Bus", quote: true },
+  { n: "AC Bus", s: 42, cat: "Bus", quote: true },
+  { n: "Non-AC Bus", s: 42, cat: "Bus", quote: true },
+  { n: "AC Bus", s: 55, cat: "Bus", quote: true },
+  { n: "Non-AC Bus", s: 55, cat: "Bus", quote: true }
 ];
 
 var SERVICES = [
   ["Local rental cab", "Hire a car with a driver for 12 hours and 120 km in and around Lucknow."],
-  ["Airport transfer", "Pick-up and drop for Lucknow airport and railway stations, any time of day."],
-  ["Outstation taxi", "Round trips to Ayodhya, Prayagraj, Varanasi, Agra, Nainital and more."],
-  ["Whole city tour", "See Lucknow's monuments, markets and food streets with a driver who knows the way."],
-  ["Wedding cars", "Decorated sedans, SUVs and luxury cars for the bride, groom and guests."],
-  ["Tempo Traveller", "Comfortable 13 to 26 seat vehicles for families, groups and corporate travel."]
+  ["Airport and railway station pick and drop", "On-time pick-up and drop at Lucknow airport and railway stations, any hour of the day."],
+  ["Outstation taxi", "Trips to Ayodhya, Prayagraj, Varanasi, Agra, Nainital and more."],
+  ["One-way cabs", "One-way vehicles are available. Message us your route and we will confirm the fare."],
+  ["Sedan, SUV and Traveller", "5-seater sedans, 7-seater SUVs and Tempo Travellers from 13 to 26 seats."],
+  ["Bus hire", "35, 42 and 55 seater buses, AC or non-AC, for groups, weddings and tours."],
+  ["Wedding cars and buses", "Decorated cars, luxury cars and buses for the wedding party and guests."],
+  ["Luxury cars", "Audi, Mercedes and BMW for weddings, events and business travel."],
+  ["Whole city tour", "See Lucknow's monuments, markets and food streets with a driver who knows the way."]
 ];
 
 /* Package price columns: [sedan, ertiga, innova crysta / carens, TT13, TT17, TT26] */
@@ -445,7 +454,7 @@ document.getElementById("svc-grid").innerHTML = SERVICES.map(function (s) {
 }).join("");
 
 /* ===== Tariff table ===== */
-var cats = ["All", "Sedan", "SUV / MUV", "Traveller", "Luxury"];
+var cats = ["All", "Sedan", "SUV / MUV", "Traveller", "Bus", "Luxury"];
 var activeCat = "All";
 function renderTariff() {
   document.getElementById("tariff-chips").innerHTML = cats.map(function (c) {
@@ -455,6 +464,11 @@ function renderTariff() {
     return activeCat === "All" || v.cat === activeCat;
   }).map(function (v) {
     var msg = "Hello " + BUSINESS + ", I would like to book a " + vlabel(v) + ".";
+    if (v.quote) {
+      return '<tr><td><span class="vname">' + esc(v.n) + '</span><span class="seats">' + esc(v.s) + ' seats</span></td>' +
+        '<td class="num" colspan="3">Rate on request, message us your route and dates</td>' +
+        '<td><a class="book wa-link" data-msg="' + esc("Hello " + BUSINESS + ", please share the rate for a " + vlabel(v) + ".") + '" href="#" target="_blank" rel="noopener">Get rate</a></td></tr>';
+    }
     return '<tr><td><span class="vname">' + esc(v.n) + '</span><span class="seats">' + esc(v.s) + ' seats</span></td>' +
       '<td class="num">' + inr(v.out) + '/km</td><td class="num">' + inr(v.loc) + '</td><td class="num">' + inr(v.ex) + '/hr</td>' +
       '<td><a class="book wa-link" data-msg="' + esc(msg) + '" href="#" target="_blank" rel="noopener">Book</a></td></tr>';
