@@ -69,6 +69,13 @@ nav a:hover { opacity: 1; color: var(--amber); }
 .field.full { grid-column: 1 / -1; }
 .field label { font-size: 13px; font-weight: 700; }
 .field input, .field select, .field textarea { font: 400 15px var(--font-body); padding: 11px 12px; border: 1.5px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); width: 100%; }
+.lblrow { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.timebox { display: flex; gap: 6px; }
+.timebox select { flex: 1; min-width: 0; font: 400 15px var(--font-body); padding: 11px 8px; border: 1.5px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); }
+.timebox select:focus { border-color: var(--amber); outline: none; box-shadow: 0 0 0 3px rgba(245,163,0,.25); }
+.fmt { display: inline-flex; border: 1.5px solid var(--line); border-radius: 999px; overflow: hidden; }
+.fmt-b { font: 700 12px var(--font-body); padding: 4px 10px; border: 0; background: #fff; color: var(--ink); cursor: pointer; }
+.fmt-b[aria-pressed="true"] { background: var(--ink); color: #fff; }
 .field textarea { resize: vertical; min-height: 70px; }
 .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--amber); outline: none; box-shadow: 0 0 0 3px rgba(245,163,0,.25); }
 .form-actions { margin-top: 16px; display: flex; flex-direction: column; gap: 8px; }
@@ -221,7 +228,10 @@ footer a:hover { color: var(--amber); }
         <div class="field"><label for="b-pickup">Pick-up location</label><input id="b-pickup" name="pickup" required></div>
         <div class="field"><label for="b-drop">Drop-off location</label><input id="b-drop" name="drop"></div>
         <div class="field"><label for="b-date">Pick-up date</label><input id="b-date" name="date" type="date"></div>
-        <div class="field"><label for="b-time">Pick-up time</label><input id="b-time" name="time" type="time"></div>
+        <div class="field"><div class="lblrow"><label id="b-time-l" for="b-hh">Pick-up time</label>
+          <span class="fmt" role="group" aria-label="Time format"><button type="button" class="fmt-b" data-f="12" aria-pressed="true">12h</button><button type="button" class="fmt-b" data-f="24" aria-pressed="false">24h</button></span></div>
+          <div class="timebox" role="group" aria-labelledby="b-time-l"><select id="b-hh" aria-label="Hour"></select><select id="b-mm" aria-label="Minute"></select><select id="b-ap" aria-label="AM or PM"><option>AM</option><option>PM</option></select></div>
+          <input type="hidden" id="b-time" name="time"></div>
         <div class="field full"><label for="b-car">Car</label><select id="b-car" name="car"></select></div>
         <div class="field full"><label for="b-msg">Message (optional)</label><textarea id="b-msg" name="msg" placeholder="Number of passengers, luggage, return date..."></textarea></div>
       </div>
@@ -573,6 +583,53 @@ function setupForm(form, kind) {
 }
 setupForm(document.getElementById("book-form"), "book");
 setupForm(document.getElementById("contact-form"), "contact");
+
+/* Pick-up time: 12-hour or 24-hour, and the chosen format is stated in the request */
+(function () {
+  var hh = document.getElementById("b-hh"), mm = document.getElementById("b-mm"), ap = document.getElementById("b-ap");
+  var out = document.getElementById("b-time"), fmt = "12";
+  function p2(n) { return String(n).padStart(2, "0"); }
+  function fill(h24) {
+    var opts = ['<option value="">Hour</option>'], i;
+    if (fmt === "12") { for (i = 1; i <= 12; i++) opts.push('<option value="' + i + '">' + i + '</option>'); }
+    else { for (i = 0; i <= 23; i++) opts.push('<option value="' + i + '">' + p2(i) + '</option>'); }
+    hh.innerHTML = opts.join("");
+    ap.style.display = fmt === "12" ? "" : "none";
+    if (h24 !== null && h24 !== "") {
+      var h = Number(h24);
+      if (fmt === "12") { ap.value = h >= 12 ? "PM" : "AM"; hh.value = String(h % 12 === 0 ? 12 : h % 12); }
+      else { hh.value = String(h); }
+    }
+  }
+  function to24() {
+    if (hh.value === "") return "";
+    var h = Number(hh.value);
+    if (fmt === "12") { h = h % 12 + (ap.value === "PM" ? 12 : 0); }
+    return h;
+  }
+  function update() {
+    var h = to24();
+    if (h === "") { out.value = ""; return; }
+    out.value = fmt === "12"
+      ? hh.value + ":" + mm.value + " " + ap.value + " (12-hour format)"
+      : p2(h) + ":" + mm.value + " (24-hour format)";
+  }
+  var m = [];
+  for (var i = 0; i < 60; i += 5) m.push('<option>' + p2(i) + '</option>');
+  mm.innerHTML = m.join("");
+  fill(null);
+  [hh, mm, ap].forEach(function (el) { el.addEventListener("change", update); el.addEventListener("input", update); });
+  document.querySelector(".fmt").addEventListener("click", function (e) {
+    var b = e.target.closest(".fmt-b");
+    if (!b || b.getAttribute("data-f") === fmt) return;
+    var h = to24();
+    fmt = b.getAttribute("data-f");
+    document.querySelectorAll(".fmt-b").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+    fill(h);
+    update();
+    out.dispatchEvent(new Event("input", { bubbles: true }));
+  });
+})();
 
 /* default date = today */
 (function () {
